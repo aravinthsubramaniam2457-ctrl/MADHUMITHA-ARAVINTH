@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Invitation ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    width:500px;
+    position:relative;
+}
+
+h1{
+    color:#ff0066;
+}
+
+p{
+    font-size:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:15px;
+}
+
+#yesBtn{
+    background:#28a745;
+    color:white;
+}
+
+#noBtn{
+    background:#dc3545;
+    color:white;
+    position:absolute;
+}
+
+#result{
+    display:none;
+    margin-top:20px;
+}
+
+a{
+    color:#0066ff;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️ Dear My Love ❤️</h1>
+
+<p>
+Will you come on a date with me on
+<b>15th August</b>? 🌹
+</p>
+
+<button id="yesBtn">Yes ❤️</button>
+
+<button id="noBtn">No 😜</button>
+
+<div id="result">
+<h2>🎉 Congratulations! 🎉</h2>
+
+<p>
+You have become <b>Aravinth's Girlfriend ❤️</b>
+</p>
+
+<p>
+Forever begins now... 💖
+</p>
+
+<p>
+Share this memory:
+<br><br>
+
+<a href="#" id="shareLink">
+https://your-link-here.com
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+function moveButton(){
+
+    const card=document.querySelector(".card");
+
+    const maxX=card.clientWidth-120;
+
+    const maxY=card.clientHeight-70;
+
+    const x=Math.random()*maxX;
+
+    const y=Math.random()*maxY;
+
+    noBtn.style.left=x+"px";
+
+    noBtn.style.top=y+"px";
+}
+
+moveButton();
+
+noBtn.addEventListener("mouseover",moveButton);
+
+noBtn.addEventListener("click",moveButton);
+
+document.getElementById("yesBtn").onclick=function(){
+
+document.querySelector("p").style.display="none";
+
+document.getElementById("yesBtn").style.display="none";
+
+document.getElementById("noBtn").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
